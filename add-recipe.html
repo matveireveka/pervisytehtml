@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Вкусный Уголок - Добавить рецепт</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="nav-bar">
+            <div class="logo">Вкусный <span>Уголок</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="recipes.html">Все рецепты</a></li>
+                <li><a href="favorites.html">Избранное</a></li>
+                <li><a href="add-recipe.html" class="active">+ Добавить</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="section-title">➕ Добавить свой рецепт</div>
+    <div class="add-recipe-section">
+        <form id="newRecipeForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Название блюда*</label>
+                    <input type="text" id="recName" required placeholder="Например: Тыквенный суп">
+                </div>
+                <div class="form-group">
+                    <label>Категория*</label>
+                    <input type="text" id="recCategory" placeholder="Завтрак, Обед, Десерт..." required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Время приготовления</label>
+                    <input type="text" id="recTime" placeholder="30 мин">
+                </div>
+                <div class="form-group">
+                    <label>Сложность</label>
+                    <select id="recDifficulty">
+                        <option>Легко</option>
+                        <option>Средне</option>
+                        <option>Сложно</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Ссылка на изображение (URL)</label>
+                <input type="text" id="recImageUrl" placeholder="https://example.com/food.jpg">
+            </div>
+            <div class="form-group">
+                <label>Краткое описание</label>
+                <textarea id="recDesc" rows="2" placeholder="Что это за блюдо?"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Ингредиенты (через запятую с пробелом)</label>
+                <textarea id="recIngredients" rows="3" placeholder="Помидоры, сыр, базилик..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Пошаговый рецепт (через точку с запятой)</label>
+                <textarea id="recSteps" rows="4" placeholder="1. Нарезать... ; 2. Обжарить..."></textarea>
+            </div>
+            <button type="submit" class="btn">Опубликовать рецепт</button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <p>🍽 Вкусный Уголок — готовим с душой. Любимые рецепты и новые идеи каждый день.</p>
+    <p>Telega: @DAYLET32. | VK: https://vk.com/dayleti4ek281 | YouTube: https://www.youtube.com/@sava_animeshnick</p>
+</footer>
+
+<script>
+    // Хранилище рецептов в localStorage
+    function getRecipes() {
+        const defaultRecipes = [
+            { id: "rec1", name: "Классический борщ", category: "Обед", time: "80 мин", difficulty: "Средне", description: "Наваристый украинский борщ со свеклой и мясом.", ingredients: ["Свекла - 2 шт", "Капуста - 300г", "Картофель - 4 шт", "Морковь - 1 шт", "Лук - 1 шт", "Говядина - 400г", "Томатная паста - 2 ст.л."], steps: ["Отварить мясной бульон.", "Нарезать овощи, обжарить свеклу с луком и морковью.", "Добавить в бульон картофель, затем капусту.", "Зажарку и томат, варить 15 мин.", "Подавать со сметаной."], imageUrl: "https://avatars.mds.yandex.net/i?id=c051520bf9b80742e657722c0461cbb1_l-4385982-images-thumbs&n=13&w=345&h=230" },
+            { id: "rec2", name: "Цезарь с курицей", category: "Салаты", time: "30 мин", difficulty: "Легко", description: "Хрустящий салат с соусом Цезарь и куриным филе.", ingredients: ["Куриное филе - 300г", "Салат Романо - 1 пучок", "Сухарики - 100г", "Пармезан - 70г", "Соус Цезарь - 5 ст.л."], steps: ["Обжарить курицу до золотистости.", "Порвать листья салата, добавить сухарики.", "Нарезать курицу ломтиками, посыпать пармезаном.", "Заправить соусом и перемешать."], imageUrl: "https://avatars.mds.yandex.net/i?id=a593da9b8436f3c52f957835ecc31b58_l-11623870-images-thumbs&n=13&w=345&h=230" },
+            { id: "rec3", name: "Шоколадный брауни", category: "Десерты", time: "45 мин", difficulty: "Средне", description: "Влажный пирог с орехами и шоколадным вкусом.", ingredients: ["Темный шоколад - 200г", "Сливочное масло - 150г", "Сахар - 200г", "Яйца - 3 шт", "Мука - 100г", "Грецкие орехи - 70г"], steps: ["Растопить шоколад с маслом.", "Взбить яйца с сахаром, добавить шоколадную смесь.", "Всыпать муку и орехи.", "Выпекать 25 мин при 180°С."], imageUrl: "https://avatars.mds.yandex.net/i?id=fb41b990a470a4601e563aea7339c8f4_l-5250168-images-thumbs&n=13&w=345&h=230" },
+            { id: "rec4", name: "Греческий салат", category: "Салаты", time: "15 мин", difficulty: "Легко", description: "Сочный салат с фетой и оливками.", ingredients: ["Помидоры - 3 шт", "Огурец - 2 шт", "Перец болгарский - 1 шт", "Фета - 200г", "Маслины - 100г", "Оливковое масло, орегано"], steps: ["Нарезать овощи крупными кусочками.", "Добавить кубики феты и маслины.", "Заправить маслом, посыпать орегано."], imageUrl: "https://avatars.mds.yandex.net/i?id=d908f05a261b9ace3f36c019b1a5d47a423edd95-17022023-images-thumbs&n=13" },
+            { id: "rec5", name: "Карбонара", category: "Ужин", time: "25 мин", difficulty: "Средне", description: "Итальянская паста с беконом и сливочным соусом.", ingredients: ["Спагетти - 300г", "Бекон - 150г", "Яичные желтки - 3 шт", "Пармезан - 80г", "Сливки 20% - 100мл"], steps: ["Отварить пасту.", "Обжарить бекон до хруста.", "Смешать желтки, сливки и пармезан.", "Соединить все на слабом огне."], imageUrl: "https://avatars.mds.yandex.net/i?id=6bad0817cf18b7457a799b842638152c8c78bf25-5145180-images-thumbs&n=13" },
+            { id: "rec6", name: "Пицца Маргарита", category: "Ужин", time: "60 мин", difficulty: "Средне", description: "Ароматная итальянская пицца с томатами, моцареллой и базиликом.", ingredients: ["Тесто для пиццы - 500г", "Томатный соус - 150г", "Моцарелла - 200г", "Помидоры - 2 шт", "Базилик свежий", "Оливковое масло"], steps: ["Раскатать тесто в тонкий круг.", "Намазать томатным соусом.", "Выложить нарезанную моцареллу и помидоры.", "Выпекать 15 мин при 220°C.", "Украсить базиликом и сбрызнуть маслом."], imageUrl: "https://avatars.mds.yandex.net/i?id=928a799feef2ed5b97560d277361c8f60b04d1b2-4824189-images-thumbs&n=13" },
+            { id: "rec7", name: "Оливье", category: "Салаты", time: "40 мин", difficulty: "Легко", description: "Знаменитый новогодний салат с колбасой и овощами.", ingredients: ["Картофель - 4 шт", "Морковь - 2 шт", "Яйца - 4 шт", "Колбаса вареная - 300г", "Огурцы соленые - 3 шт", "Горошек - 1 банка", "Майонез"], steps: ["Отварить картофель, морковь и яйца.", "Нарезать все ингредиенты кубиками.", "Добавить горошек и заправить майонезом.", "Перемешать и охладить."], imageUrl: "https://avatars.mds.yandex.net/i?id=0fc159019b615b99489af9fdaa848801bb854963-9066147-images-thumbs&n=13" },
+            { id: "rec8", name: "Томатный суп", category: "Обед", time: "35 мин", difficulty: "Легко", description: "Нежный и ароматный суп из свежих помидоров с базиликом.", ingredients: ["Помидоры - 6 шт", "Лук - 1 шт", "Чеснок - 2 зубчика", "Оливковое масло", "Бульон овощной - 500мл", "Базилик - пучок", "Сливки - 100мл"], steps: ["Обжарить лук и чеснок.", "Добавить нарезанные помидоры и тушить.", "Влить бульон и варить 15 мин.", "Пюрировать блендером, добавить сливки.", "Подавать с базиликом."], imageUrl: "https://avatars.mds.yandex.net/i?id=924c8a1df8b363ccbefafe90c8606886889d3ae1-12753090-images-thumbs&n=13" }
+        ];
+        
+        const stored = localStorage.getItem('all_recipes');
+        if (stored) {
+            return JSON.parse(stored);
+        } else {
+            localStorage.setItem('all_recipes', JSON.stringify(defaultRecipes));
+            return defaultRecipes;
+        }
+    }
+
+    function saveRecipes(recipes) {
+        localStorage.setItem('all_recipes', JSON.stringify(recipes));
+    }
+
+    function addRecipe(newRecipe) {
+        const recipes = getRecipes();
+        recipes.push(newRecipe);
+        saveRecipes(recipes);
+    }
+
+    document.getElementById('newRecipeForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('recName').value.trim();
+        const category = document.getElementById('recCategory').value.trim();
+        const time = document.getElementById('recTime').value.trim() || "30 мин";
+        const difficulty = document.getElementById('recDifficulty').value;
+        const desc = document.getElementById('recDesc').value.trim() || "Вкусный домашний рецепт";
+        const imageUrl = document.getElementById('recImageUrl').value.trim();
+        let ingredientsRaw = document.getElementById('recIngredients').value;
+        let stepsRaw = document.getElementById('recSteps').value;
+        
+        if (!name || !category) {
+            alert("Пожалуйста, заполните название и категорию!");
+            return;
+        }
+        
+        const ingredients = ingredientsRaw.split(',').map(i => i.trim()).filter(i => i);
+        if (ingredients.length === 0) ingredients.push("Ингредиенты по вашему вкусу");
+        
+        let stepsArray = stepsRaw.split(';').map(s => s.trim()).filter(s => s);
+        if (stepsArray.length === 0) stepsArray = ["Шаг 1: Приготовить ингредиенты", "Шаг 2: Смешать и подавать."];
+        
+        const defaultImage = "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?w=600&h=400&fit=crop";
+        
+        const newRecipe = {
+            id: "rec_" + Date.now(),
+            name: name,
+            category: category,
+            time: time,
+            difficulty: difficulty,
+            description: desc,
+            ingredients: ingredients,
+            steps: stepsArray,
+            imageUrl: imageUrl || defaultImage
+        };
+        
+        addRecipe(newRecipe);
+        alert(`Рецепт "${name}" успешно добавлен!`);
+        
+        // Очистка формы
+        document.getElementById('newRecipeForm').reset();
+        
+        // Предложение перейти на страницу с рецептами
+        if (confirm("Перейти на страницу со всеми рецептами?")) {
+            window.location.href = "recipes.html";
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Вкусный Уголок - Все рецепты</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="nav-bar">
+            <div class="logo">Вкусный <span>Уголок</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="recipes.html" class="active">Все рецепты</a></li>
+                <li><a href="favorites.html">Избранное</a></li>
+                <li><a href="add-recipe.html">+ Добавить</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="section-title">📚 Все рецепты</div>
+    <div id="filters" class="filters"></div>
+    <div id="recipes-grid" class="recipes-grid"></div>
+</main>
+
+<footer>
+    <p>🍽 Вкусный Уголок — готовим с душой. Любимые рецепты и новые идеи каждый день.</p>
+    <p>Telega: @DAYLET32. | VK: https://vk.com/dayleti4ek281 | YouTube: https://www.youtube.com/@sava_animeshnick</p>
+</footer>
+
+<div id="recipeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script>
+    let recipes = [
+        { id: "rec1", name: "Классический борщ", category: "Обед", time: "80 мин", difficulty: "Средне", description: "Наваристый украинский борщ со свеклой и мясом.", ingredients: ["Свекла - 2 шт", "Капуста - 300г", "Картофель - 4 шт", "Морковь - 1 шт", "Лук - 1 шт", "Говядина - 400г", "Томатная паста - 2 ст.л."], steps: ["Отварить мясной бульон.", "Нарезать овощи, обжарить свеклу с луком и морковью.", "Добавить в бульон картофель, затем капусту.", "Зажарку и томат, варить 15 мин.", "Подавать со сметаной."], imageUrl: "https://avatars.mds.yandex.net/i?id=c051520bf9b80742e657722c0461cbb1_l-4385982-images-thumbs&n=13&w=345&h=230" },
+        { id: "rec2", name: "Цезарь с курицей", category: "Салаты", time: "30 мин", difficulty: "Легко", description: "Хрустящий салат с соусом Цезарь и куриным филе.", ingredients: ["Куриное филе - 300г", "Салат Романо - 1 пучок", "Сухарики - 100г", "Пармезан - 70г", "Соус Цезарь - 5 ст.л."], steps: ["Обжарить курицу до золотистости.", "Порвать листья салата, добавить сухарики.", "Нарезать курицу ломтиками, посыпать пармезаном.", "Заправить соусом и перемешать."], imageUrl: "https://avatars.mds.yandex.net/i?id=a593da9b8436f3c52f957835ecc31b58_l-11623870-images-thumbs&n=13&w=345&h=230" },
+        { id: "rec3", name: "Шоколадный брауни", category: "Десерты", time: "45 мин", difficulty: "Средне", description: "Влажный пирог с орехами и шоколадным вкусом.", ingredients: ["Темный шоколад - 200г", "Сливочное масло - 150г", "Сахар - 200г", "Яйца - 3 шт", "Мука - 100г", "Грецкие орехи - 70г"], steps: ["Растопить шоколад с маслом.", "Взбить яйца с сахаром, добавить шоколадную смесь.", "Всыпать муку и орехи.", "Выпекать 25 мин при 180°С."], imageUrl: "https://avatars.mds.yandex.net/i?id=fb41b990a470a4601e563aea7339c8f4_l-5250168-images-thumbs&n=13&w=345&h=230" },
+        { id: "rec4", name: "Греческий салат", category: "Салаты", time: "15 мин", difficulty: "Легко", description: "Сочный салат с фетой и оливками.", ingredients: ["Помидоры - 3 шт", "Огурец - 2 шт", "Перец болгарский - 1 шт", "Фета - 200г", "Маслины - 100г", "Оливковое масло, орегано"], steps: ["Нарезать овощи крупными кусочками.", "Добавить кубики феты и маслины.", "Заправить маслом, посыпать орегано."], imageUrl: "https://avatars.mds.yandex.net/i?id=d908f05a261b9ace3f36c019b1a5d47a423edd95-17022023-images-thumbs&n=13" },
+        { id: "rec5", name: "Карбонара", category: "Ужин", time: "25 мин", difficulty: "Средне", description: "Итальянская паста с беконом и сливочным соусом.", ingredients: ["Спагетти - 300г", "Бекон - 150г", "Яичные желтки - 3 шт", "Пармезан - 80г", "Сливки 20% - 100мл"], steps: ["Отварить пасту.", "Обжарить бекон до хруста.", "Смешать желтки, сливки и пармезан.", "Соединить все на слабом огне."], imageUrl: "https://avatars.mds.yandex.net/i?id=6bad0817cf18b7457a799b842638152c8c78bf25-5145180-images-thumbs&n=13" },
+        { id: "rec6", name: "Пицца Маргарита", category: "Ужин", time: "60 мин", difficulty: "Средне", description: "Ароматная итальянская пицца с томатами, моцареллой и базиликом.", ingredients: ["Тесто для пиццы - 500г", "Томатный соус - 150г", "Моцарелла - 200г", "Помидоры - 2 шт", "Базилик свежий", "Оливковое масло"], steps: ["Раскатать тесто в тонкий круг.", "Намазать томатным соусом.", "Выложить нарезанную моцареллу и помидоры.", "Выпекать 15 мин при 220°C.", "Украсить базиликом и сбрызнуть маслом."], imageUrl: "https://avatars.mds.yandex.net/i?id=928a799feef2ed5b97560d277361c8f60b04d1b2-4824189-images-thumbs&n=13" },
+        { id: "rec7", name: "Оливье", category: "Салаты", time: "40 мин", difficulty: "Легко", description: "Знаменитый новогодний салат с колбасой и овощами.", ingredients: ["Картофель - 4 шт", "Морковь - 2 шт", "Яйца - 4 шт", "Колбаса вареная - 300г", "Огурцы соленые - 3 шт", "Горошек - 1 банка", "Майонез"], steps: ["Отварить картофель, морковь и яйца.", "Нарезать все ингредиенты кубиками.", "Добавить горошек и заправить майонезом.", "Перемешать и охладить."], imageUrl: "https://avatars.mds.yandex.net/i?id=0fc159019b615b99489af9fdaa848801bb854963-9066147-images-thumbs&n=13" },
+        { id: "rec8", name: "Томатный суп", category: "Обед", time: "35 мин", difficulty: "Легко", description: "Нежный и ароматный суп из свежих помидоров с базиликом.", ingredients: ["Помидоры - 6 шт", "Лук - 1 шт", "Чеснок - 2 зубчика", "Оливковое масло", "Бульон овощной - 500мл", "Базилик - пучок", "Сливки - 100мл"], steps: ["Обжарить лук и чеснок.", "Добавить нарезанные помидоры и тушить.", "Влить бульон и варить 15 мин.", "Пюрировать блендером, добавить сливки.", "Подавать с базиликом."], imageUrl: "https://avatars.mds.yandex.net/i?id=924c8a1df8b363ccbefafe90c8606886889d3ae1-12753090-images-thumbs&n=13" }
+    ];
+
+    let favorites = JSON.parse(localStorage.getItem('recipe_favorites')) || [];
+    let activeFilter = "Все";
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function isFavorite(recipeId) {
+        return favorites.includes(recipeId);
+    }
+
+    function saveFavorites() {
+        localStorage.setItem('recipe_favorites', JSON.stringify(favorites));
+    }
+
+    function toggleFavorite(recipeId) {
+        if (favorites.includes(recipeId)) {
+            favorites = favorites.filter(id => id !== recipeId);
+        } else {
+            favorites.push(recipeId);
+        }
+        saveFavorites();
+        renderRecipes();
+    }
+
+    function renderRecipeCard(recipe) {
+        const favClass = isFavorite(recipe.id) ? 'active' : '';
+        return `
+            <div class="recipe-card" data-id="${recipe.id}">
+                <div class="card-img">
+                    <img src="${recipe.imageUrl}" alt="${escapeHtml(recipe.name)}" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3>${escapeHtml(recipe.name)}</h3>
+                        <i class="fas fa-heart favorite-icon ${favClass}" data-id="${recipe.id}"></i>
+                    </div>
+                    <div class="card-meta">
+                        <span><i class="far fa-clock"></i> ${recipe.time}</span>
+                        <span><i class="fas fa-chart-line"></i> ${recipe.difficulty}</span>
+                        <span><i class="fas fa-tag"></i> ${recipe.category}</span>
+                    </div>
+                    <p class="card-desc">${escapeHtml(recipe.description)}</p>
+                    <button class="btn view-details" data-id="${recipe.id}">Подробнее</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderFilters() {
+        const categories = ["Все", ...new Set(recipes.map(r => r.category))];
+        const filterHtml = categories.map(cat => 
+            `<button class="filter-btn ${activeFilter === cat ? 'active' : ''}" data-category="${cat}">${cat}</button>`
+        ).join('');
+        document.getElementById('filters').innerHTML = filterHtml;
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.getAttribute('data-category');
+                renderFilters();
+                renderRecipes();
+            });
+        });
+    }
+
+    function renderRecipes() {
+        let filtered = activeFilter === "Все" ? recipes : recipes.filter(r => r.category === activeFilter);
+        const container = document.getElementById('recipes-grid');
+        container.innerHTML = filtered.length ? filtered.map(r => renderRecipeCard(r)).join('') : '<p>Нет рецептов в этой категории...</p>';
+
+        document.querySelectorAll('.view-details').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = btn.getAttribute('data-id');
+                const recipe = recipes.find(r => r.id === id);
+                if (recipe) showRecipeModal(recipe);
+            });
+        });
+
+        document.querySelectorAll('.favorite-icon').forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = icon.getAttribute('data-id');
+                if (id) {
+                    toggleFavorite(id);
+                    renderRecipes();
+                }
+            });
+        });
+    }
+
+    function showRecipeModal(recipe) {
+        const modal = document.getElementById('recipeModal');
+        const modalBody = document.getElementById('modal-body');
+        modalBody.innerHTML = `
+            <img src="${recipe.imageUrl}" alt="${escapeHtml(recipe.name)}" class="modal-img">
+            <div class="modal-recipe-title">${escapeHtml(recipe.name)}</div>
+            <div class="card-meta"><span><i class="far fa-clock"></i> ${recipe.time}</span> <span><i class="fas fa-chart-line"></i> ${recipe.difficulty}</span> <span><i class="fas fa-tag"></i> ${recipe.category}</span></div>
+            <div class="modal-ingredients"><h4>📝 Ингредиенты:</h4><ul>${recipe.ingredients.map(ing => `<li>${escapeHtml(ing)}</li>`).join('')}</ul></div>
+            <hr/>
+            <div class="modal-steps"><h4>👩‍🍳 Приготовление:</h4><ol>${recipe.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol></div>
+            <button class="btn btn-outline" id="favFromModal" style="margin-top:1rem;">❤️ ${isFavorite(recipe.id) ? "В избранном" : "В избранное"}</button>
+        `;
+        modal.style.display = 'flex';
+        const favModalBtn = document.getElementById('favFromModal');
+        if (favModalBtn) {
+            favModalBtn.onclick = (e) => {
+                e.stopPropagation();
+                toggleFavorite(recipe.id);
+                renderRecipes();
+                showRecipeModal(recipe);
+            };
+        }
+    }
+
+    const modal = document.getElementById('recipeModal');
+    document.querySelector('.close-modal').onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+    renderFilters();
+    renderRecipes();
+</script>
+</body>
+</html>
